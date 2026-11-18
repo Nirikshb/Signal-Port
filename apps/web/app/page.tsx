@@ -1,5 +1,5 @@
 'use client'; import {useEffect,useMemo,useState} from 'react';
-const API=process.env.NEXT_PUBLIC_API_URL||'http://localhost:4000';
+const API=process.env.NEXT_PUBLIC_API_URL||'http://localhost:4100';
 type Project={id:string;name:string;status:string;createdAt:string}; type Event={id:string;eventName:string;externalUserId?:string;properties:Record<string,unknown>;occurredAt:string};
 async function api(path:string,opts:RequestInit={}){const token=localStorage.getItem('sp_token');const r=await fetch(API+path,{...opts,headers:{'Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`}:{})}});if(!r.ok)throw new Error((await r.json()).message||'Request failed');return r.json()}
 export default function Home(){const [authed,setAuthed]=useState(false),[mode,setMode]=useState<'login'|'register'>('login'),[email,setEmail]=useState('demo@signalport.dev'),[password,setPassword]=useState('password123'),[name,setName]=useState('Demo operator'),[projects,setProjects]=useState<Project[]>([]),[selected,setSelected]=useState(''),[events,setEvents]=useState<Event[]>([]),[analytics,setAnalytics]=useState<any>(null),[tab,setTab]=useState('Overview'),[query,setQuery]=useState(''),[selectedEvent,setSelectedEvent]=useState<Event|null>(null),[key,setKey]=useState(''),[error,setError]=useState('');
