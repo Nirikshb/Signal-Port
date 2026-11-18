@@ -1,0 +1,1 @@
+import './styles.css'; import {ReactNode} from 'react'; export const metadata={title:'SignalPort · event infrastructure'}; export default function Layout({children}:{children:ReactNode}){return <html lang="en"><body>{children}</body></html>}

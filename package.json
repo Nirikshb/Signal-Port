@@ -1,0 +1,5 @@
+{
+  "name":"signalport-platform","private":true,"version":"1.0.0","workspaces":["apps/*","packages/*"],
+  "scripts":{"dev":"concurrently \"npm run dev --workspace @signalport/api\" \"npm run dev --workspace @signalport/web\"","build":"npm run build --workspace @signalport/api && npm run build --workspace @signalport/web && npm run build --workspace @signalport/sdk","test":"npm run test --workspace @signalport/api && npm run test --workspace @signalport/sdk","smoke":"node tests/smoke.mjs","zip":"npm pack --pack-destination ./dist"},
+  "devDependencies":{"concurrently":"^9.1.2"}
+}

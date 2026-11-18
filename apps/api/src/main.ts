@@ -1,0 +1,2 @@
+import 'reflect-metadata'; import {ValidationPipe} from '@nestjs/common'; import {NestFactory} from '@nestjs/core'; import {RootModule} from './app';
+async function bootstrap(){const app=await NestFactory.create(RootModule); app.enableCors({origin:process.env.WEB_ORIGIN||'http://localhost:3000'}); app.useGlobalPipes(new ValidationPipe({whitelist:true,transform:true})); app.getHttpAdapter().get('/health',(_:unknown,res:any)=>res.json({ok:true,service:'signalport-api'})); await app.listen(Number(process.env.PORT||4000),'0.0.0.0');} bootstrap();

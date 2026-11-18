@@ -1,0 +1,3 @@
+import {Body,Controller,Get,Headers,Post,UnauthorizedException} from '@nestjs/common'; import {IsEmail,IsString,MinLength} from 'class-validator'; import {AuthService} from './auth.service';
+class AuthDto{@IsEmail() email!:string;@IsString()@MinLength(8) password!:string; @IsString()@MinLength(2) name?:string}
+@Controller('auth') export class AuthController{constructor(private auth:AuthService){} @Post('register') register(@Body() d:AuthDto){return this.auth.register(d.email,d.password,d.name||d.email.split('@')[0])} @Post('login') login(@Body() d:AuthDto){return this.auth.login(d.email,d.password)} @Get('me') me(@Headers('authorization') h:string){if(!h?.startsWith('Bearer '))throw new UnauthorizedException(); return this.auth.verify(h.slice(7))}}
