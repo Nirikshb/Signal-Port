@@ -10,6 +10,6 @@ RUN npm run build
 FROM node:22-alpine
 WORKDIR /app
 COPY --from=build /app ./
-ENV PORT=4000
-EXPOSE 4000
+ENV PORT=4100
+EXPOSE 4100
 CMD ["npm","run","start","--workspace","@signalport/api"]

@@ -12,5 +12,5 @@ import { JwtGuard } from './common/auth.guard';
 
 @Module({imports:[TypeOrmModule.forFeature(entities)],controllers:[AuthController,ProjectsController,EventsController,AnalyticsController],providers:[AuthService,ProjectsService,EventsService,JwtGuard]})
 export class AppModule {}
-@Module({imports:[TypeOrmModule.forRoot({type:process.env.DATABASE_URL?'postgres':'sqlite',url:process.env.DATABASE_URL,database:process.env.DATABASE_URL?undefined:(process.env.SQLITE_PATH||'./signalport.sqlite'),entities,synchronize:!process.env.DATABASE_URL,logging:false}),AppModule]})
+@Module({imports:[TypeOrmModule.forRoot({type:process.env.DATABASE_URL?'postgres':'sqlite',url:process.env.DATABASE_URL,database:process.env.DATABASE_URL?undefined:(process.env.SQLITE_PATH||'./signalport.sqlite'),entities,synchronize:false,logging:false}),AppModule]})
 export class RootModule {}

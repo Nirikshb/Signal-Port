@@ -1,5 +1,6 @@
 import { CanActivate, createParamDecorator, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common';
 import * as jwt from 'jsonwebtoken';
+import { getJwtSecret } from './jwt';
 
 @Injectable()
 export class JwtGuard implements CanActivate {
@@ -8,7 +9,7 @@ export class JwtGuard implements CanActivate {
     const header = request.headers.authorization;
     if (!header?.startsWith('Bearer ')) throw new UnauthorizedException('Bearer token required');
     try {
-      request.user = jwt.verify(header.slice(7), process.env.JWT_SECRET || 'dev-secret');
+      request.user = jwt.verify(header.slice(7), getJwtSecret());
       return true;
     } catch {
       throw new UnauthorizedException('Invalid token');
